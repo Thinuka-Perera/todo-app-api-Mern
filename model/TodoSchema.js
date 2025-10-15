@@ -1,28 +1,27 @@
 const mongoose = require('mongoose');
+
 const TodoSchema = new mongoose.Schema({
-    user:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"user",
-        required:true
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",   // reference the User model (capital U)
+        required: true
     },
-    title:{
-        type:String,
-        required:true
+    title: {
+        type: String,
+        required: true
     },
-    description:{
-        type:String,
-        required:true
+    description: {
+        type: String,
+        required: true
     },
-    isCompleted:{
-        type:Boolean,
-        default:false
+    isCompleted: {
+        type: Boolean,
+        default: false
     },
-    dueDate:{
-        type:Date
+    dueDate: {
+        type: Date
     }
+}, { timestamps: true });
 
-},{timestamps:true});
 
-
-//User is a table name and UserSchema is a reference
-module.exports = mongoose.model("User",TodoSchema);
+module.exports = mongoose.models.Todo || mongoose.model("Todo", TodoSchema);
